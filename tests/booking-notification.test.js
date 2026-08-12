@@ -14,6 +14,7 @@ const booking = {
   service: 'Overnight Boarding',
   startDate: '2026-08-10',
   endDate: '2026-08-12',
+  dates: ['2026-08-10', '2026-08-11', '2026-08-12'],
   notes: 'No chicken <please>',
 };
 
@@ -21,6 +22,8 @@ async function run() {
   const message = buildEmail(booking);
   assert.match(message.subject, /Rocky/);
   assert.match(message.text, /August 10, 2026 – August 12, 2026/);
+  assert.match(message.text, /Blocked calendar dates: August 10, 2026\nAugust 11, 2026\nAugust 12, 2026/);
+  assert.match(message.html, /Blocked calendar dates/);
   assert.match(message.html, /No chicken &lt;please&gt;/);
 
   delete process.env.RESEND_API_KEY;
