@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCalendar();
   initBookingForm();
   initAdminCalendar();
+  initTestimonials();
 });
 
 /* ---------------- Mobile nav ---------------- */
@@ -21,6 +22,65 @@ function initNav(){
   });
   links.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => links.classList.remove('open'));
+  });
+}
+
+/* ---------------- Public testimonials ---------------- */
+function initTestimonials(){
+  const list = document.querySelector('[data-testimonial-list]');
+  const form = document.querySelector('[data-testimonial-form]');
+  if(!list || !form) return;
+
+  const errorBox = form.querySelector('[data-testimonial-error]');
+  const successBox = form.querySelector('[data-testimonial-success]');
+  const submit = form.querySelector('[data-testimonial-submit]');
+  const paw = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="6" ry="5"/><ellipse cx="5" cy="8" rx="2.3" ry="3"/><ellipse cx="10" cy="5" rx="2.3" ry="3"/><ellipse cx="15" cy="5" rx="2.3" ry="3"/><ellipse cx="19.5" cy="8.5" rx="2.1" ry="2.8"/></svg>';
+
+  function card(testimonial, prepend = false){
+    const article = document.createElement('article');
+    article.className = 'card testimonial-card';
+    const rating = document.createElement('div');
+    rating.className = 'rating';
+    rating.setAttribute('aria-label', `${testimonial.rating} out of 5 paws`);
+    rating.innerHTML = Array.from({length:5}, (_, index) =>
+      index < testimonial.rating ? paw : paw.replace('aria-hidden="true"', 'aria-hidden="true" opacity="0.25"')
+    ).join('');
+    const quote = document.createElement('blockquote');
+    quote.textContent = `“${testimonial.message}”`;
+    const footer = document.createElement('footer');
+    footer.textContent = `— ${testimonial.customerName} — ${testimonial.dogName}${testimonial.dogBreed ? `, ${testimonial.dogBreed}` : ''}`;
+    article.append(rating, quote, footer);
+    prepend ? list.prepend(article) : list.append(article);
+  }
+
+  fetch('/api/testimonials', { headers:{ Accept:'application/json' } })
+    .then(readJSON)
+    .then(data => (data.testimonials || []).forEach(item => card(item)))
+    .catch(() => {});
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    errorBox.classList.remove('show');
+    successBox.classList.remove('show');
+    submit.disabled = true;
+    submit.textContent = 'Publishing…';
+    try{
+      const result = await fetch('/api/testimonials', {
+        method:'POST',
+        headers:{ Accept:'application/json', 'Content-Type':'application/json' },
+        body:JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+      }).then(readJSON);
+      if(result.testimonial) card(result.testimonial, true);
+      form.reset();
+      successBox.textContent = 'Thank you! Your testimonial is now published.';
+      successBox.classList.add('show');
+    } catch(error){
+      errorBox.textContent = error.message;
+      errorBox.classList.add('show');
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Publish Testimonial';
+    }
   });
 }
 

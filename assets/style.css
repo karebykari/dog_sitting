@@ -464,6 +464,13 @@ button.btn-tag{ font-family: var(--font-mono); }
 .testimonial-card blockquote{ margin:0; font-style: italic; color: var(--ink); font-size:1.02rem; }
 .testimonial-card footer{ font-family: var(--font-mono); font-size:0.78rem; color: var(--ink-soft); }
 .testimonial-card footer strong{ color: var(--pine); }
+.testimonial-honeypot{
+  position:absolute !important;
+  left:-10000px !important;
+  width:1px !important;
+  height:1px !important;
+  overflow:hidden !important;
+}
 
 /* Gallery */
 .gallery-grid{

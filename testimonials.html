@@ -41,7 +41,7 @@
   </div>
 
   <section class="section--tight">
-    <div class="wrap grid grid--3">
+    <div class="wrap grid grid--3" data-testimonial-list>
 
       <div class="card testimonial-card">
         <div class="rating">
@@ -117,6 +117,55 @@
       </div>
       -->
 
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="wrap book-shell">
+      <div class="form-card">
+        <span class="eyebrow">Share your experience</span>
+        <h2>Write a testimonial</h2>
+        <p>Your testimonial will appear on this page as soon as you publish it.</p>
+        <form data-testimonial-form>
+          <div class="field-row">
+            <div class="field">
+              <label for="testimonialName">Your name</label>
+              <input id="testimonialName" name="customerName" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="testimonialDog">Dog’s name</label>
+              <input id="testimonialDog" name="dogName" maxlength="80" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="testimonialBreed">Dog’s breed (optional)</label>
+              <input id="testimonialBreed" name="dogBreed" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="testimonialRating">Rating</label>
+              <select id="testimonialRating" name="rating" required>
+                <option value="5">5 paws — Excellent</option>
+                <option value="4">4 paws — Very good</option>
+                <option value="3">3 paws — Good</option>
+                <option value="2">2 paws — Fair</option>
+                <option value="1">1 paw — Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="testimonialMessage">Your testimonial</label>
+            <textarea id="testimonialMessage" name="message" rows="5" minlength="10" maxlength="600" required></textarea>
+          </div>
+          <div class="testimonial-honeypot" aria-hidden="true">
+            <label for="testimonialWebsite">Website</label>
+            <input id="testimonialWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-error" data-testimonial-error role="alert"></div>
+          <button class="btn-tag" type="submit" data-testimonial-submit>Publish Testimonial</button>
+          <div class="form-success" data-testimonial-success role="status"></div>
+        </form>
+      </div>
     </div>
   </section>
 
