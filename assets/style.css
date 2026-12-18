@@ -446,6 +446,30 @@ button.btn-tag{ font-family: var(--font-mono); }
   font-size: 1.6rem; margin: 6px 0 2px;
 }
 .service-card .price small{ font-size:0.85rem; font-weight:400; color: var(--ink-soft); }
+
+/* Keep every price, including the holiday surcharge, visible together on desktop. */
+@media (min-width: 1100px){
+  .pricing-page .page-intro{
+    padding-top:28px;
+    padding-bottom:8px;
+  }
+  .pricing-page .page-intro h1{
+    margin-bottom:10px;
+    font-size:clamp(2rem, 3.4vw, 3rem);
+  }
+  .pricing-page .section--tight{ padding:24px 0 34px; }
+  .pricing-grid.wrap{ max-width:1440px; }
+  .pricing-grid{
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:18px;
+    align-items:stretch;
+  }
+  .pricing-grid .service-card{ padding:26px 22px 22px; }
+  .pricing-grid .service-card h3{ font-size:1.12rem; }
+  .pricing-grid .service-card p,
+  .pricing-grid .service-card li{ font-size:0.9rem; }
+  .pricing-grid .service-card ul{ margin-bottom:0; }
+}
 .service-card ul{ margin-top:14px; }
 .service-card li{
   padding-left: 22px; position:relative; margin-bottom:8px; font-size:0.93rem; color: var(--ink-soft);
